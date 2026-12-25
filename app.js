@@ -6,6 +6,11 @@ const DEMO = params.get('demo') === '1';
 const SELFTEST = params.get('selftest') === '1';
 
 S = DEMO ? demoState() : loadState();
+/* وضع العرض للعرض بس: ما يكتبش في التخزين اللي فيه البيانات الحقيقية */
+if(DEMO){
+  saveState = () => {};
+  putImage = async () => true;
+}
 if(DEMO && params.get('over') === '1') S.settings.monthBudget = 4000;
 if(DEMO && params.get('jokesoff') === '1') S.settings.jokes = false;
 if(DEMO && params.get('dayonly') === '1'){ S.settings.monthBudget = 20000; S.settings.dayLimit = 250; }
